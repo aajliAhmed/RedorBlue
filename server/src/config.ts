@@ -10,6 +10,16 @@ const PROJECT_ROOT = isCompiled
   ? path.resolve(__dirname, '../../../..')
   : path.resolve(__dirname, '../..');
 
+function parseCorsOrigin(raw: string | undefined): boolean | string | string[] {
+  if (!raw || raw.trim() === '' || raw.trim() === '*') return true;
+  const list = raw
+    .split(',')
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+  if (list.length === 0) return true;
+  return list.length === 1 ? list[0] : list;
+}
+
 export const CONFIG = {
   PORT: Number(process.env.PORT ?? 3001),
   HOST: process.env.HOST ?? '0.0.0.0',
@@ -17,5 +27,5 @@ export const CONFIG = {
   PROJECT_ROOT,
   DB_PATH: process.env.DB_PATH ?? path.resolve(PROJECT_ROOT, 'server/data/redorblue.sqlite'),
   CLIENT_DIST_PATH: path.resolve(PROJECT_ROOT, 'client/dist'),
-  CORS_ORIGIN: process.env.CORS_ORIGIN ?? true,
+  CORS_ORIGIN: parseCorsOrigin(process.env.CORS_ORIGIN),
 } as const;

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: redorblue-server
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix server install --include=dev && npm --prefix server run build
+    startCommand: npm --prefix server run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.13.1
+      - key: CORS_ORIGIN
+        sync: false

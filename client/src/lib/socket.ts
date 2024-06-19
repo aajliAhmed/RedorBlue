@@ -9,12 +9,16 @@ export type GameSocket = Socket<ServerToClientEvents, ClientToServerEvents>;
 
 const SESSION_KEY = 'redorblue_session_v1';
 
+// In production on Vercel, set VITE_SERVER_URL to the deployed Socket.IO backend URL
+// (e.g. https://redorblue-server.onrender.com). When unset (local dev/prod), connects to same origin.
+const RAW_SERVER_URL = import.meta.env.VITE_SERVER_URL?.trim();
+export const SERVER_URL = RAW_SERVER_URL ? RAW_SERVER_URL.replace(/\/+$/, '') : undefined;
+
 let socketInstance: GameSocket | null = null;
 
 export function getSocket(): GameSocket {
   if (!socketInstance) {
-    // In dev Vite proxies /socket.io to localhost:3001; in prod same origin serves both
-    socketInstance = io({
+    socketInstance = io(SERVER_URL, {
       autoConnect: true,
       transports: ['websocket', 'polling'],
       reconnection: true,
