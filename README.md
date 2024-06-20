@@ -2,6 +2,10 @@
 
 > *"One choice. One consequence. Everyone's fate."*
 
+**🎮 Jouer en ligne : [https://redorblue10-oacg.vercel.app/](https://redorblue10-oacg.vercel.app/)**
+
+*(Note : le serveur temps réel hébergé sur Render Free se met en veille après 15 min d'inactivité — la première connexion peut prendre ~30 à 50 secondes pour se réveiller.)*
+
 Jeu psychologique multijoueur en temps réel pour **5 à 21 joueurs**, conçu avec une direction artistique sombre, futuriste et minimaliste.
 
 ## Règles du jeu
